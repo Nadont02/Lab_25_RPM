@@ -1,0 +1,78 @@
+﻿<Window x:Class="Lab_25_RPM.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab_25_RPM"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Пример 1:-->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Пример 1:" FontWeight="Bold"/>
+            <Slider Name="sldFontSize" Minimum="10" Maximum="60" Value="20" Margin="0,5,0,5"/>
+            <TextBlock Name="txtTargetOneWay" Text="Текст с изменяемым размером (OneWay)"
+                       FontSize="{Binding ElementName=sldFontSize, Path=Value, Mode=OneWay}" 
+                       HorizontalAlignment="Center" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Пример 2: -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,20">
+            <TextBlock Text="Пример 2:" FontWeight="Bold"/>
+            <TextBox Name="txtSourceTwoWay" Text="Введите текст..." Margin="0,5,0,5"/>
+            <TextBox Text="{Binding ElementName=txtSourceTwoWay, Path=Text, Mode=TwoWay}" 
+                     IsReadOnly="True" Background="LightGray" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Пример 3: -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,20">
+            <TextBlock Text="Пример 3: " FontWeight="Bold"/>
+            <CheckBox Name="chkEnableBlock" Content="Включить блок " 
+                      IsChecked="False" Margin="0,5,0,10"/>
+            <TextBlock Name="txtBlockToEnable" 
+           Text="Текст, включение которого зависит от галочки."
+           IsEnabled="{Binding ElementName=chkEnableBlock, Path=IsChecked, Mode=OneWay}"
+           Background="LightYellow" Padding="5" HorizontalAlignment="Center"/>
+            <Button Content="Проверить" Click="BtnTryChangeOneTime_Click" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <!-- Пример 4: -->
+        <StackPanel Grid.Row="3" Margin="0,0,0,20">
+            <TextBlock Text="Пример 4:" FontWeight="Bold"/>
+            <TextBlock Text="Изменение слайдера -> изменение прозрачности" Margin="0,5,0,5"/>
+            <Slider Name="sldOpacitySource" Value="0.5" Minimum="0" Maximum="1" 
+        TickFrequency="0.1" IsSnapToTickEnabled="True" Margin="0,5,0,10"/>
+            <TextBlock Text="{Binding ElementName=rectOpacityTarget, Path=Opacity, StringFormat='Текущая прозрачность: {0:F2}'}" 
+           HorizontalAlignment="Center" Margin="0,5,0,0"/>
+            <Rectangle Opacity="{Binding ElementName=sldOpacitySource, Path=Value, Mode=OneWay}" 
+           Fill="Blue" Height="30" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Пример 5: -->
+        <StackPanel Grid.Row="4" Margin="0,0,0,20">
+            <TextBlock Text="Пример 5: " FontWeight="Bold"/>
+            <Slider Name="sldColorR" Minimum="0" Maximum="255" Value="100" 
+                    ToolTip="Красный" Margin="0,5,0,5"/>
+            <Slider Name="sldColorG" Minimum="0" Maximum="255" Value="150" 
+                    ToolTip="Зелёный" Margin="0,5,0,5"/>
+            <Slider Name="sldColorB" Minimum="0" Maximum="255" Value="200" 
+                    ToolTip="Синий" Margin="0,5,0,5"/>
+            <Border Name="borderDynamicColor" Background="White" Height="50" Margin="0,10,0,0" 
+                    BorderBrush="Black" BorderThickness="1">
+                <TextBlock Text="Динамический цвет фона" HorizontalAlignment="Center" 
+                           VerticalAlignment="Center" Foreground="Black"/>
+            </Border>
+        </StackPanel>
+
+    </Grid>
+</Window>
